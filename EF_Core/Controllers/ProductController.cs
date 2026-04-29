@@ -38,5 +38,16 @@ public class ProductController :ControllerBase
 
         return Ok(createdProduct);
     }
-    
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateProductAsync(int id,Product product)
+    {
+        var updatedProduct = await _productService.UpdateProductAsync(id,product);
+
+        if(!updatedProduct)
+        {
+            return NotFound();
+        }
+
+        return NoContent();
+    }
 }

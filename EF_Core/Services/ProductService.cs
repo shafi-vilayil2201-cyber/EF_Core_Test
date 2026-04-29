@@ -30,4 +30,19 @@ public class ProductService : IProductService
 
         return product;
     }
+    public async Task<bool> UpdateProductAsync(int id,Product updateProduct)
+    {
+        var pro = await _context.products.FindAsync(id);
+
+        if(pro is null) return false;
+
+        pro.Name = updateProduct.Name;
+        pro.Stock = updateProduct.Stock;
+        pro.Description = updateProduct.Description;
+
+        await _context.SaveChangesAsync();
+
+        return true;
+
+    }
 }
